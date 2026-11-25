@@ -1,0 +1,19 @@
+# Build artifacts
+.build/
+*.app/
+*.dmg
+*.icns
+
+# Source (keep private)
+Sources/
+Package.swift
+Package.resolved
+build-app.sh
+make-icon.swift
+make-dmg-bg.swift
+release.sh
+.project.json
+/tmp/
+
+# macOS
+.DS_Store

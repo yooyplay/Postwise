@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Postwise for Mac</title>
+  <meta name="description" content="Download Postwise, a free Mac app that fits one post to every social platform.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA4_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA4_ID');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3979207653094537" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="adsense-top">
+  <ins class="adsbygoogle"
+    style="display:block;max-height:60px;"
+    data-ad-client="ca-pub-3979207653094537"
+    data-ad-slot="SLOT_ID"
+    data-ad-format="horizontal"
+    data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="icon.png" alt="Postwise">
+    Postwise
+  </a>
+  <div class="nav-links">
+    <a href="download.html">Download</a>
+    <a href="online.html">Use Online</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page">
+  <h1>Download for Mac</h1>
+  <p class="lead">Free native Mac app. Works on macOS 14 or newer, on Apple Silicon and Intel.</p>
+
+  <div class="method-tabs">
+    <div class="method-tab active" onclick="switchTab('dmg', this)">Download DMG</div>
+    <div class="method-tab" onclick="switchTab('brew', this)">Homebrew</div>
+  </div>
+
+  <div class="method-panel active" id="panel-dmg">
+    <div style="text-align:center;margin-bottom:36px;">
+      <a href="https://github.com/yooyplay/Postwise/releases/latest/download/Postwise.dmg" class="btn btn-primary" style="font-size:16px;padding:16px 40px;">Download Postwise.dmg</a>
+      <p style="margin-top:10px;color:var(--muted);font-size:.82rem;">Free · No signup · v1.0.0</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">
+        <h4>Open the DMG and drag to Applications</h4>
+        <p>Double-click <code>Postwise.dmg</code>, then drag <code>Postwise.app</code> into the Applications folder.</p>
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">
+        <h4>Open it the first time</h4>
+        <p>The app isn't from the App Store, so macOS asks first. Right-click Postwise in Applications and choose Open. If macOS still blocks it, go to System Settings, then Privacy &amp; Security, and click Open Anyway.</p>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">
+        <h4>Allow notifications</h4>
+        <p>Say yes when Postwise asks. That's how it reminds you when a scheduled post is due.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="method-panel" id="panel-brew">
+    <p style="color:var(--muted);margin-bottom:16px;">If you use Homebrew, this installs Postwise and keeps it updated. No security prompt either.</p>
+    <p><code>brew install --cask yooyplay/tap/postwise</code> <button class="copy-btn" onclick="copyText('brew install --cask yooyplay/tap/postwise', this)">Copy</button></p>
+  </div>
+
+  <div class="private-note">Want to try it first? The <a href="online.html">browser version</a> does the same formatting with nothing to install.</div>
+</div>
+
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.method-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text);
+  btn.textContent = 'Copied';
+  setTimeout(() => btn.textContent = 'Copy', 1500);
+}
+</script>
+
+<footer>
+  <p>Postwise · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="contact.html">Contact</a></p>
+</footer>
+
+<a href="https://ko-fi.com/yooyplay" target="_blank" class="kofi-widget"
+   style="position:fixed;bottom:24px;right:24px;z-index:9999;background:#00b9fe;color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 4px 24px rgba(0,185,254,0.45);">
+  ☕ Support me
+</a>
+
+</body>
+</html>

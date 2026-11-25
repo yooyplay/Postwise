@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Postwise</title>
+  <meta name="description" content="Get in touch about Postwise. Bug reports, ideas and questions are all welcome.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA4_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA4_ID');
+  </script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="icon.png" alt="Postwise">
+    Postwise
+  </a>
+  <div class="nav-links">
+    <a href="download.html">Download</a>
+    <a href="online.html">Use Online</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page">
+  <h1>Contact</h1>
+  <p class="lead">Found a bug, have an idea, or want a platform added? Send a message. I read every one.</p>
+  <form action="https://formsubmit.co/yooyplay@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Postwise Contact Form">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://yooyplay.github.io/Postwise/contact-thanks.html">
+    <input type="text" name="_honey" style="display:none">
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="email" name="email" placeholder="Your email" required>
+    <select name="topic">
+      <option value="">What is this about?</option>
+      <option value="bug">Bug report</option>
+      <option value="feature">Feature request</option>
+      <option value="question">Question</option>
+      <option value="other">Other</option>
+    </select>
+    <textarea name="message" placeholder="Your message" rows="5" required></textarea>
+    <button type="submit" class="btn btn-primary">Send message</button>
+  </form>
+</div>
+
+<footer>
+  <p>Postwise · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="contact.html">Contact</a></p>
+</footer>
+
+<a href="https://ko-fi.com/yooyplay" target="_blank" class="kofi-widget"
+   style="position:fixed;bottom:24px;right:24px;z-index:9999;background:#00b9fe;color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 4px 24px rgba(0,185,254,0.45);">
+  ☕ Support me
+</a>
+
+</body>
+</html>

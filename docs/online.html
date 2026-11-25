@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postwise Online · Format a post for every platform</title>
+  <meta name="description" content="Write a title, description and tags once. See and copy the right version for YouTube, Instagram, TikTok, X, LinkedIn and more. Runs in your browser.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA4_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA4_ID');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3979207653094537" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="adsense-top">
+  <ins class="adsbygoogle"
+    style="display:block;max-height:60px;"
+    data-ad-client="ca-pub-3979207653094537"
+    data-ad-slot="SLOT_ID"
+    data-ad-format="horizontal"
+    data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="icon.png" alt="Postwise">
+    Postwise
+  </a>
+  <div class="nav-links">
+    <a href="download.html">Download</a>
+    <a href="online.html">Use Online</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page page-wide">
+  <h1>Postwise Online</h1>
+  <p class="lead">Write once on the left. Copy the right version for each platform on the right. Everything stays in your browser.</p>
+
+  <div class="composer">
+    <div>
+      <label class="field" for="title">Title</label>
+      <input type="text" id="title" placeholder="A clear, catchy title">
+
+      <label class="field" for="desc">Description</label>
+      <textarea id="desc" rows="8" placeholder="What is this post about?"></textarea>
+
+      <label class="field" for="tags">Tags</label>
+      <input type="text" id="tags" placeholder="travel, summer vibes, #lisbon">
+      <p class="hint">Separate with commas. They become hashtags or a comma list depending on the platform.</p>
+
+      <label class="field" for="titleMode">Platforms without a title</label>
+      <select id="titleMode">
+        <option value="prepend">Add title to top of description</option>
+        <option value="drop">Leave title out</option>
+      </select>
+
+      <label class="field">Post to</label>
+      <div class="chips" id="chips"></div>
+
+      <label class="field" style="display:flex;gap:8px;align-items:center;font-weight:400;">
+        <input type="checkbox" id="autofit" checked style="width:auto;margin:0;"> Shorten automatically to fit the limits
+      </label>
+    </div>
+    <div id="previews"></div>
+  </div>
+
+  <div class="private-note">The Mac app adds per-platform editing, scheduling with reminders, and saves your posts. <a href="download.html">Get it free</a>.</div>
+</div>
+
+<script>
+const PLATFORMS = [
+  { id: 'youtube', name: 'YouTube', title: 100, text: 5000, tags: 'field', max: 30, url: 'https://studio.youtube.com/' },
+  { id: 'shorts', name: 'YouTube Shorts', title: 100, text: 5000, tags: 'field', max: 30, url: 'https://studio.youtube.com/' },
+  { id: 'instagram', name: 'Instagram', title: 0, text: 2200, tags: 'hash', max: 30, url: 'https://www.instagram.com/' },
+  { id: 'tiktok', name: 'TikTok', title: 0, text: 4000, tags: 'hash', max: 10, url: 'https://www.tiktok.com/tiktokstudio/upload' },
+  { id: 'x', name: 'X', title: 0, text: 280, tags: 'hash', max: 3, url: 'https://x.com/compose/post' },
+  { id: 'facebook', name: 'Facebook', title: 0, text: 63206, tags: 'hash', max: 5, url: 'https://www.facebook.com/' },
+  { id: 'linkedin', name: 'LinkedIn', title: 0, text: 3000, tags: 'hash', max: 5, url: 'https://www.linkedin.com/feed/' },
+  { id: 'threads', name: 'Threads', title: 0, text: 500, tags: 'hash', max: 1, url: 'https://www.threads.net/' },
+  { id: 'pinterest', name: 'Pinterest', title: 100, text: 500, tags: 'none', max: 0, url: 'https://www.pinterest.com/pin-creation-tool/' },
+];
+const enabled = new Set(['youtube', 'instagram', 'tiktok']);
+const $ = id => document.getElementById(id);
+const len = s => [...s].length;
+
+function parseTags(raw) {
+  const out = [], seen = new Set();
+  raw.split(/[,\n]/).forEach(part => {
+    const p = part.trim();
+    const pieces = p.includes('#') ? p.split('#') : [p];
+    pieces.map(x => x.trim()).filter(Boolean).forEach(t => {
+      if (!seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); out.push(t); }
+    });
+  });
+  return out;
+}
+function hashtag(tag) {
+  const words = tag.replace(/^#+/, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!words.length) return '';
+  if (words.length === 1) return '#' + words[0];
+  return '#' + words.map(w => w[0].toUpperCase() + w.slice(1)).join('');
+}
+function shorten(text, limit) {
+  if (len(text) <= limit) return text;
+  if (limit <= 1) return [...text].slice(0, limit).join('');
+  const cut = [...text].slice(0, limit - 1).join('');
+  const dot = cut.lastIndexOf('. ');
+  if (dot > limit / 2) return cut.slice(0, dot) + '.';
+  const sp = cut.search(/\s\S*$/);
+  if (sp > limit / 2) return cut.slice(0, sp).replace(/[\p{P}]+$/u, '') + '…';
+  return cut + '…';
+}
+
+function format(p, d) {
+  const notes = [];
+  let body = d.desc.trim(), title = d.title.trim(), outTitle = null, field = null, inline = [];
+  if (p.title) {
+    outTitle = title;
+    if (d.autofit && len(title) > p.title) { outTitle = shorten(title, p.title); notes.push(`Title shortened to fit ${p.title} characters.`); }
+  } else if (title) {
+    if (d.titleMode === 'prepend') body = body ? title + '\n\n' + body : title;
+    else notes.push(`${p.name} has no title field, so the title is left out.`);
+  }
+  if (p.tags === 'field') {
+    const list = [];
+    for (const t of d.tags.slice(0, p.max)) {
+      const c = t.replace(/^#+/, '');
+      if (d.autofit && len([...list, c].join(', ')) > 500) break;
+      list.push(c);
+    }
+    if (list.length < d.tags.length) notes.push(`Using ${list.length} of ${d.tags.length} tags to stay under the limit.`);
+    field = list.join(', ');
+    if (p.id === 'shorts' && !/#shorts/i.test(body)) inline = ['#Shorts'];
+  } else if (p.tags === 'hash') {
+    inline = d.tags.map(hashtag).filter(Boolean);
+    if (inline.length > p.max) {
+      const n = inline.length - p.max;
+      notes.push(`${p.name} works best with ${p.max === 1 ? 'one tag' : p.max + ' hashtags or fewer'}, so ${n === 1 ? '1 was' : n + ' were'} left out.`);
+      inline = inline.slice(0, p.max);
+    }
+  } else if (d.tags.length) {
+    notes.push(`${p.name} doesn't use hashtags, so tags are left out. Put keywords in the description instead.`);
+  }
+  const join = (b, t) => { const tail = t.join(' '); return !b ? tail : (tail ? b + '\n\n' + tail : b); };
+  if (d.autofit && len(join(body, inline)) > p.text) {
+    const before = inline.length;
+    while (inline.length && len(join('', inline)) > p.text / 3) inline.pop();
+    if (inline.length < before) notes.push(`Dropped ${before - inline.length} more hashtag(s) to leave room for your text.`);
+    const room = p.text - len(join('', inline)) - (inline.length ? 2 : 0);
+    if (len(body) > room) { body = shorten(body, Math.max(room, 0)); notes.push(`Description shortened to fit ${p.text.toLocaleString()} characters.`); }
+  }
+  return { title: outTitle, text: join(body, inline), field, notes };
+}
+
+function rules(p) {
+  const parts = [p.title ? `Title up to ${p.title}` : 'No title', `text up to ${p.text.toLocaleString()}`];
+  parts.push(p.tags === 'field' ? 'tags go in their own comma list' : p.tags === 'none' ? 'no hashtags' : (p.max === 1 ? '1 topic tag' : `up to ${p.max} hashtags`));
+  return parts.join(', ');
+}
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function block(label, text, limit, key) {
+  const n = len(text), over = limit && n > limit;
+  return `<div class="label"><span>${label}</span><span class="${over ? 'over' : ''}">${limit ? n + ' / ' + limit.toLocaleString() : n}</span></div>
+    <pre>${esc(text) || '<span style="opacity:.4">Nothing yet</span>'}</pre>
+    <div style="margin-top:6px;"><button class="copy-btn" data-copy="${key}">Copy ${label.toLowerCase()}</button></div>`;
+}
+
+let copyStore = {};
+function render() {
+  const d = { title: $('title').value, desc: $('desc').value, tags: parseTags($('tags').value), titleMode: $('titleMode').value, autofit: $('autofit').checked };
+  copyStore = {};
+  const html = PLATFORMS.filter(p => enabled.has(p.id)).map(p => {
+    const f = format(p, d);
+    const bad = (p.title && f.title && len(f.title) > p.title) || len(f.text) > p.text || (f.field && len(f.field) > 500);
+    let out = `<div class="preview${bad ? ' bad' : ''}"><div class="preview-head"><h3>${p.name}</h3><a href="${p.url}" target="_blank" rel="noopener" class="copy-btn">Open ${p.name}</a></div><div class="rules">${rules(p)}</div>`;
+    if (f.title !== null) { copyStore[p.id + 't'] = f.title; out += block('Title', f.title, p.title, p.id + 't'); }
+    copyStore[p.id + 'd'] = f.text; out += block(p.title ? 'Description' : 'Caption', f.text, p.text, p.id + 'd');
+    if (f.field !== null) { copyStore[p.id + 'g'] = f.field; out += block('Tags', f.field, 500, p.id + 'g'); }
+    f.notes.forEach(n => out += `<div class="note">${esc(n)}</div>`);
+    return out + '</div>';
+  }).join('');
+  $('previews').innerHTML = html || '<p style="color:var(--muted)">Pick at least one platform.</p>';
+}
+
+$('chips').innerHTML = PLATFORMS.map(p => `<span class="chip${enabled.has(p.id) ? ' on' : ''}" data-id="${p.id}">${p.name}</span>`).join('');
+$('chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  enabled.has(c.dataset.id) ? enabled.delete(c.dataset.id) : enabled.add(c.dataset.id);
+  c.classList.toggle('on'); render();
+});
+$('previews').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  navigator.clipboard.writeText(copyStore[b.dataset.copy] || '');
+  const old = b.textContent; b.textContent = 'Copied'; b.classList.add('copied');
+  setTimeout(() => { b.textContent = old; b.classList.remove('copied'); }, 1400);
+  gtag('event', 'copy_text');
+});
+['title', 'desc', 'tags', 'titleMode', 'autofit'].forEach(id => $(id).addEventListener('input', render));
+render();
+</script>
+
+<footer>
+  <p>Postwise · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a> · <a href="contact.html">Contact</a></p>
+</footer>
+
+<a href="https://ko-fi.com/yooyplay" target="_blank" class="kofi-widget"
+   style="position:fixed;bottom:24px;right:24px;z-index:9999;background:#00b9fe;color:#fff;padding:10px 20px;border-radius:50px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 4px 24px rgba(0,185,254,0.45);">
+  ☕ Support me
+</a>
+
+</body>
+</html>
